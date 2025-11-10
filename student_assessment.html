@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NGSS Assessment - Energy Transfer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f7fa;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header {
+            border-bottom: 3px solid #2c5aa0;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            color: #2c5aa0;
+            font-size: 1.8em;
+            margin-bottom: 5px;
+        }
+        
+        .meta-info {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 15px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 6px;
+        }
+        
+        .meta-item {
+            font-size: 0.9em;
+        }
+        
+        .meta-item strong {
+            color: #2c5aa0;
+        }
+        
+        .phenomenon-box {
+            background: #e8f4f8;
+            border-left: 4px solid #2c5aa0;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .phenomenon-box h2 {
+            color: #2c5aa0;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+        
+        .question-section {
+            margin: 30px 0;
+            padding: 25px;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            background: #fafbfc;
+        }
+        
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 15px;
+        }
+        
+        .question-number {
+            background: #2c5aa0;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+        
+        .dimensions-badge {
+            font-size: 0.85em;
+            color: #6c757d;
+            background: white;
+            padding: 8px 12px;
+            border-radius: 4px;
+            border: 1px solid #dee2e6;
+        }
+        
+        .question-prompt {
+            font-size: 1.05em;
+            margin: 15px 0 20px 0;
+            line-height: 1.7;
+        }
+        
+        .scaffold-box {
+            background: #fff3cd;
+            border-left: 3px solid #ffc107;
+            padding: 12px 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+            font-size: 0.95em;
+        }
+        
+        .scaffold-box strong {
+            color: #856404;
+        }
+        
+        textarea {
+            width: 100%;
+            min-height: 150px;
+            padding: 12px;
+            border: 2px solid #ced4da;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 1em;
+            resize: vertical;
+            transition: border-color 0.2s;
+        }
+        
+        textarea:focus {
+            outline: none;
+            border-color: #2c5aa0;
+            box-shadow: 0 0 0 3px rgba(44, 90, 160, 0.1);
+        }
+        
+        .input-group {
+            margin: 15px 0;
+        }
+        
+        .input-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #495057;
+        }
+        
+        input[type="number"] {
+            width: 200px;
+            padding: 10px;
+            border: 2px solid #ced4da;
+            border-radius: 6px;
+            font-size: 1em;
+        }
+        
+        .data-table {
+            width: 100%;
+            margin: 15px 0;
+            border-collapse: collapse;
+        }
+        
+        .data-table th,
+        .data-table td {
+            padding: 12px;
+            text-align: left;
+            border: 1px solid #dee2e6;
+        }
+        
+        .data-table th {
+            background: #e9ecef;
+            font-weight: 600;
+        }
+        
+        .submit-section {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #dee2e6;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .time-tracker {
+            font-size: 0.95em;
+            color: #6c757d;
+        }
+        
+        button {
+            background: #2c5aa0;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.05em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        
+        button:hover {
+            background: #234679;
+        }
+        
+        button:disabled {
+            background: #6c757d;
+            cursor: not-allowed;
+        }
+        
+        .results-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .results-content {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            max-width: 600px;
+            width: 90%;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+        
+        .score-display {
+            text-align: center;
+            font-size: 3em;
+            color: #28a745;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        
+        .dimensional-breakdown {
+            margin: 20px 0;
+        }
+        
+        .dimension-bar {
+            margin: 15px 0;
+        }
+        
+        .dimension-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-size: 0.9em;
+        }
+        
+        .progress-bar {
+            height: 24px;
+            background: #e9ecef;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #28a745, #20c997);
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 0.85em;
+        }
+        
+        .feedback-list {
+            background: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .feedback-list ul {
+            margin: 10px 0 0 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .meta-info {
+                flex-direction: column;
+            }
+            
+            .question-header {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔬 NGSS Assessment: Energy Transfer in Collisions</h1>
+            <div class="meta-info">
+                <div class="meta-item">
+                    <strong>Student:</strong> <span id="userName">{{ user_name }}</span>
+                </div>
+                <div class="meta-item">
+                    <strong>Course:</strong> <span>{{ context_title }}</span>
+                </div>
+                <div class="meta-item">
+                    <strong>NGSS PE:</strong> <span>MS-PS3-5</span>
+                </div>
+                <div class="meta-item">
+                    <strong>Grade Level:</strong> <span>7-8</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="phenomenon-box">
+            <h2>📹 Anchoring Phenomenon</h2>
+            <p>Watch this video of two balls colliding on a track. The larger ball is initially at rest, and the smaller ball rolls down and hits it.</p>
+            <p style="margin-top: 10px;"><em>Note: In production, embed video player here</em></p>
+        </div>
+        
+        <form id="assessmentForm">
+            <!-- Question 1: Constructed Response -->
+            <div class="question-section">
+                <div class="question-header">
+                    <span class="question-number">Question 1 of 3</span>
+                    <span class="dimensions-badge">SEP: Constructing Explanations • DCI: PS3.A • CCC: Energy & Matter</span>
+                </div>
+                
+                <div class="question-prompt">
+                    Based on the video of the collision, construct an explanation for what happens to the <strong>energy</strong> of both balls before, during, and after the collision. Use evidence from your observations.
+                </div>
+                
+                <div class="scaffold-box">
+                    <strong>💡 Scaffolds:</strong>
+                    <ul style="margin: 8px 0 0 20px;">
+                        <li>Think about different forms of energy you observe</li>
+                        <li>Consider what happens to the total amount of energy</li>
+                        <li>Use specific observations as evidence</li>
+                    </ul>
+                </div>
+                
+                <textarea id="q1" name="q1" placeholder="Type your explanation here. Be sure to include evidence from your observations..." required></textarea>
+            </div>
+            
+            <!-- Question 2: Model Drawing -->
+            <div class="question-section">
+                <div class="question-header">
+                    <span class="question-number">Question 2 of 3</span>
+                    <span class="dimensions-badge">SEP: Developing Models • DCI: PS3.A • CCC: Systems</span>
+                </div>
+                
+                <div class="question-prompt">
+                    Create a <strong>system model</strong> showing the energy transfers in this collision. Describe your model including all energy types and the direction of energy flow.
+                </div>
+                
+                <div class="scaffold-box">
+                    <strong>💡 Scaffolds:</strong>
+                    <ul style="margin: 8px 0 0 20px;">
+                        <li>Define your system boundaries clearly</li>
+                        <li>Label kinetic energy, potential energy, and any other energy forms</li>
+                        <li>Show how energy moves between objects and forms</li>
+                    </ul>
+                </div>
+                
+                <textarea id="q2" name="q2" placeholder="Describe your system model here. In a full implementation, students could draw digitally or upload images..." required></textarea>
+            </div>
+            
+            <!-- Question 3: Data Analysis -->
+            <div class="question-section">
+                <div class="question-header">
+                    <span class="question-number">Question 3 of 3</span>
+                    <span class="dimensions-badge">SEP: Using Mathematics • SEP: Analyzing Data • DCI: PS3.A</span>
+                </div>
+                
+                <div class="question-prompt">
+                    Analyze the velocity data before and after collision. <strong>Calculate</strong> the total kinetic energy before and after. What pattern do you observe?
+                </div>
+                
+                <table class="data-table">
+                    <tr>
+                        <th>Object</th>
+                        <th>Mass (kg)</th>
+                        <th>Velocity Before (m/s)</th>
+                        <th>Velocity After (m/s)</th>
+                    </tr>
+                    <tr>
+                        <td>Ball 1 (small)</td>
+                        <td>0.5</td>
+                        <td>5.0</td>
+                        <td>1.5</td>
+                    </tr>
+                    <tr>
+                        <td>Ball 2 (large)</td>
+                        <td>0.8</td>
+                        <td>0.0</td>
+                        <td>3.2</td>
+                    </tr>
+                </table>
+                
+                <div class="scaffold-box">
+                    <strong>💡 Remember:</strong> Kinetic Energy = ½ × mass × velocity²
+                </div>
+                
+                <div class="input-group">
+                    <label for="q3_calculation">Total Kinetic Energy BEFORE collision (in Joules):</label>
+                    <input type="number" id="q3_calculation" name="q3_calculation" step="0.01" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="q3_explanation">What pattern do you observe about the total energy?</label>
+                    <textarea id="q3_explanation" name="q3_explanation" style="min-height: 100px;" placeholder="Describe the pattern you observe in the total energy values..." required></textarea>
+                </div>
+            </div>
+            
+            <div class="submit-section">
+                <div class="time-tracker">
+                    <div style="margin-bottom: 5px;">
+                        Time spent: <strong><span id="timeSpent">0:00</span></strong>
+                    </div>
+                    <div id="autosaveIndicator" style="font-size: 0.85em; color: #28a745; opacity: 0; transition: opacity 0.3s;">
+                        ✓ Work saved
+                    </div>
+                </div>
+                <div>
+                    <div style="font-size: 0.9em; color: #6c757d; margin-bottom: 10px;">
+                        <span id="progressText">Complete all questions before submitting</span>
+                    </div>
+                    <button type="submit" id="submitBtn" aria-label="Submit your assessment for grading">
+                        Submit Assessment
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+    
+    <!-- Results Modal -->
+    <div class="results-modal" id="resultsModal">
+        <div class="results-content">
+            <h2 style="text-align: center; color: #2c5aa0; margin-bottom: 10px;">Assessment Results</h2>
+            <div class="score-display" id="scoreDisplay">--/--</div>
+            
+            <div class="dimensional-breakdown">
+                <h3 style="margin-bottom: 15px;">Three-Dimensional Performance:</h3>
+                
+                <div class="dimension-bar">
+                    <div class="dimension-label">
+                        <span><strong>Science & Engineering Practices</strong></span>
+                        <span id="sepScore">-- / --</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="sepProgress" style="width: 0%">--</div>
+                    </div>
+                </div>
+                
+                <div class="dimension-bar">
+                    <div class="dimension-label">
+                        <span><strong>Disciplinary Core Ideas</strong></span>
+                        <span id="dciScore">-- / --</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="dciProgress" style="width: 0%">--</div>
+                    </div>
+                </div>
+                
+                <div class="dimension-bar">
+                    <div class="dimension-label">
+                        <span><strong>Crosscutting Concepts</strong></span>
+                        <span id="cccScore">-- / --</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="cccProgress" style="width: 0%">--</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="feedback-list" id="feedbackBox" style="display: none;">
+                <strong>✨ Feedback:</strong>
+                <ul id="feedbackList"></ul>
+            </div>
+            
+            <div style="text-align: center; margin-top: 25px;">
+                <p style="color: #6c757d; font-size: 0.95em;">Your grade has been sent to your gradebook</p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Configuration
+        const AUTOSAVE_INTERVAL = 30000; // 30 seconds
+        const MIN_RESPONSE_LENGTH = 20;
+        
+        // Time tracking
+        let startTime = Date.now();
+        let timeInterval = setInterval(() => {
+            const elapsed = Math.floor((Date.now() - startTime) / 1000);
+            const minutes = Math.floor(elapsed / 60);
+            const seconds = elapsed % 60;
+            document.getElementById('timeSpent').textContent = 
+                `${minutes}:${seconds.toString().padStart(2, '0')}`;
+        }, 1000);
+        
+        // Autosave functionality
+        let autosaveTimer;
+        let lastSavedData = '';
+        
+        function autosaveResponses() {
+            const formData = new FormData(document.getElementById('assessmentForm'));
+            const responses = {};
+            for (let [key, value] of formData.entries()) {
+                responses[key] = value;
+            }
+            
+            const currentData = JSON.stringify(responses);
+            
+            // Only save if data changed
+            if (currentData !== lastSavedData) {
+                localStorage.setItem('ngss_autosave', currentData);
+                localStorage.setItem('ngss_autosave_time', Date.now().toString());
+                lastSavedData = currentData;
+                
+                // Show autosave indicator
+                showAutosaveIndicator();
+            }
+        }
+        
+        function showAutosaveIndicator() {
+            const indicator = document.getElementById('autosaveIndicator');
+            if (indicator) {
+                indicator.style.opacity = '1';
+                setTimeout(() => {
+                    indicator.style.opacity = '0';
+                }, 2000);
+            }
+        }
+        
+        function loadAutosavedResponses() {
+            const saved = localStorage.getItem('ngss_autosave');
+            const saveTime = localStorage.getItem('ngss_autosave_time');
+            
+            if (saved && saveTime) {
+                const hoursSinceSave = (Date.now() - parseInt(saveTime)) / (1000 * 60 * 60);
+                
+                // Only restore if less than 24 hours old
+                if (hoursSinceSave < 24) {
+                    const shouldRestore = confirm(
+                        `Found autosaved work from ${Math.round(hoursSinceSave * 60)} minutes ago. Restore it?`
+                    );
+                    
+                    if (shouldRestore) {
+                        const responses = JSON.parse(saved);
+                        for (let [key, value] of Object.entries(responses)) {
+                            const element = document.getElementById(key);
+                            if (element) {
+                                element.value = value;
+                            }
+                        }
+                        showNotification('Restored your previous work!', 'success');
+                    }
+                }
+            }
+        }
+        
+        function clearAutosave() {
+            localStorage.removeItem('ngss_autosave');
+            localStorage.removeItem('ngss_autosave_time');
+        }
+        
+        // Start autosave when user starts typing
+        function startAutosave() {
+            if (autosaveTimer) clearInterval(autosaveTimer);
+            autosaveTimer = setInterval(autosaveResponses, AUTOSAVE_INTERVAL);
+        }
+        
+        // Notification system
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.textContent = message;
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 15px 20px;
+                background: ${type === 'success' ? '#28a745' : type === 'error' ? '#dc3545' : '#17a2b8'};
+                color: white;
+                border-radius: 6px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+                z-index: 10000;
+                animation: slideIn 0.3s ease;
+            `;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+        
+        // Form validation
+        function validateForm() {
+            let isValid = true;
+            const errors = [];
+            
+            // Q1 validation
+            const q1 = document.getElementById('q1').value.trim();
+            if (q1.length < MIN_RESPONSE_LENGTH) {
+                errors.push('Question 1: Please provide a more detailed explanation (at least 20 characters)');
+                isValid = false;
+            }
+            
+            // Q2 validation
+            const q2 = document.getElementById('q2').value.trim();
+            if (q2.length < MIN_RESPONSE_LENGTH) {
+                errors.push('Question 2: Please describe your system model in detail');
+                isValid = false;
+            }
+            
+            // Q3 calculation validation
+            const q3_calc = document.getElementById('q3_calculation').value;
+            if (!q3_calc || parseFloat(q3_calc) <= 0) {
+                errors.push('Question 3: Please enter your kinetic energy calculation');
+                isValid = false;
+            }
+            
+            // Q3 explanation validation
+            const q3_exp = document.getElementById('q3_explanation').value.trim();
+            if (q3_exp.length < MIN_RESPONSE_LENGTH) {
+                errors.push('Question 3: Please explain the pattern you observe');
+                isValid = false;
+            }
+            
+            if (!isValid) {
+                alert('Please complete all questions:\n\n' + errors.join('\n'));
+            }
+            
+            return isValid;
+        }
+        
+        // Character counter for textareas
+        function addCharacterCounters() {
+            const textareas = document.querySelectorAll('textarea[required]');
+            textareas.forEach(textarea => {
+                const counter = document.createElement('div');
+                counter.className = 'char-counter';
+                counter.style.cssText = `
+                    text-align: right;
+                    font-size: 0.85em;
+                    color: #6c757d;
+                    margin-top: 5px;
+                `;
+                textarea.parentNode.insertBefore(counter, textarea.nextSibling);
+                
+                const updateCounter = () => {
+                    const length = textarea.value.length;
+                    counter.textContent = `${length} characters`;
+                    if (length < MIN_RESPONSE_LENGTH) {
+                        counter.style.color = '#dc3545';
+                    } else {
+                        counter.style.color = '#28a745';
+                    }
+                };
+                
+                textarea.addEventListener('input', updateCounter);
+                updateCounter();
+            });
+        }
+        
+        // Form submission
+        document.getElementById('assessmentForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            // Validate form
+            if (!validateForm()) {
+                return;
+            }
+            
+            // Confirm submission
+            const confirmSubmit = confirm(
+                'Are you ready to submit your assessment? You cannot change your answers after submission.'
+            );
+            
+            if (!confirmSubmit) {
+                return;
+            }
+            
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Submitting...';
+            submitBtn.style.opacity = '0.6';
+            
+            const formData = new FormData(e.target);
+            const responses = {};
+            for (let [key, value] of formData.entries()) {
+                responses[key] = value;
+            }
+            
+            const timeSpent = Math.floor((Date.now() - startTime) / 1000);
+            
+            try {
+                const response = await fetch('/api/submit', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        assessment_id: 'energy_collisions',
+                        responses: responses,
+                        time_spent: timeSpent
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    clearAutosave(); // Clear autosave after successful submission
+                    clearInterval(autosaveTimer);
+                    displayResults(result);
+                } else {
+                    throw new Error(result.error || 'Unknown error');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                showNotification('Failed to submit assessment: ' + error.message, 'error');
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Submit Assessment';
+                submitBtn.style.opacity = '1';
+            }
+        });
+        
+        function displayResults(result) {
+            clearInterval(timeInterval);
+            
+            // Update score display
+            const scoreDisplay = document.getElementById('scoreDisplay');
+            scoreDisplay.textContent = `${result.score}/${result.max_score}`;
+            
+            // Color code by percentage
+            const percentage = result.percentage;
+            if (percentage >= 90) {
+                scoreDisplay.style.color = '#28a745';
+            } else if (percentage >= 80) {
+                scoreDisplay.style.color = '#20c997';
+            } else if (percentage >= 70) {
+                scoreDisplay.style.color = '#ffc107';
+            } else {
+                scoreDisplay.style.color = '#dc3545';
+            }
+            
+            // Update dimensional scores with detailed breakdown
+            const dims = result.dimensional_scores;
+            
+            updateDimension('sep', dims.sep.earned, dims.sep.possible, dims.sep);
+            updateDimension('dci', dims.dci.earned, dims.dci.possible, dims.dci);
+            updateDimension('ccc', dims.ccc.earned, dims.ccc.possible, dims.ccc);
+            
+            // Display feedback
+            if (result.feedback && result.feedback.length > 0) {
+                const feedbackBox = document.getElementById('feedbackBox');
+                const feedbackList = document.getElementById('feedbackList');
+                feedbackList.innerHTML = '';
+                result.feedback.forEach(item => {
+                    const li = document.createElement('li');
+                    li.textContent = item;
+                    feedbackList.appendChild(li);
+                });
+                feedbackBox.style.display = 'block';
+            }
+            
+            // Add detailed breakdown for each dimension
+            addDetailedBreakdown(dims);
+            
+            // Show modal
+            document.getElementById('resultsModal').style.display = 'flex';
+        }
+        
+        function updateDimension(id, earned, possible, dimData) {
+            const percentage = Math.round((earned / possible) * 100);
+            document.getElementById(`${id}Score`).textContent = `${earned} / ${possible}`;
+            
+            const progressFill = document.getElementById(`${id}Progress`);
+            progressFill.style.width = `${percentage}%`;
+            progressFill.textContent = `${percentage}%`;
+            
+            // Color code by performance
+            if (percentage >= 80) {
+                progressFill.style.background = 'linear-gradient(90deg, #28a745, #20c997)';
+            } else if (percentage >= 70) {
+                progressFill.style.background = 'linear-gradient(90deg, #ffc107, #fd7e14)';
+            } else {
+                progressFill.style.background = 'linear-gradient(90deg, #dc3545, #c82333)';
+            }
+        }
+        
+        function addDetailedBreakdown(dims) {
+            // Add strengths and areas for improvement to modal
+            const dimensionNames = {
+                'sep': 'Science & Engineering Practices',
+                'dci': 'Disciplinary Core Ideas',
+                'ccc': 'Crosscutting Concepts'
+            };
+            
+            let detailHTML = '<div style="margin-top: 20px; text-align: left;">';
+            
+            for (const [key, name] of Object.entries(dimensionNames)) {
+                const dim = dims[key];
+                
+                if (dim.strengths && dim.strengths.length > 0) {
+                    detailHTML += `<div style="margin: 15px 0; padding: 12px; background: #d4edda; border-left: 3px solid #28a745; border-radius: 4px;">`;
+                    detailHTML += `<strong style="color: #155724;">✓ ${name} - Strengths:</strong><ul style="margin: 5px 0 0 20px; color: #155724;">`;
+                    dim.strengths.forEach(s => {
+                        detailHTML += `<li>${s}</li>`;
+                    });
+                    detailHTML += `</ul></div>`;
+                }
+                
+                if (dim.needs_work && dim.needs_work.length > 0) {
+                    detailHTML += `<div style="margin: 15px 0; padding: 12px; background: #fff3cd; border-left: 3px solid #ffc107; border-radius: 4px;">`;
+                    detailHTML += `<strong style="color: #856404;">→ ${name} - Areas to Develop:</strong><ul style="margin: 5px 0 0 20px; color: #856404;">`;
+                    dim.needs_work.forEach(n => {
+                        detailHTML += `<li>${n}</li>`;
+                    });
+                    detailHTML += `</ul></div>`;
+                }
+            }
+            
+            detailHTML += '</div>';
+            
+            const feedbackBox = document.getElementById('feedbackBox');
+            feedbackBox.insertAdjacentHTML('afterend', detailHTML);
+        }
+        
+        // Initialize on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            // Load autosaved work if exists
+            loadAutosavedResponses();
+            
+            // Add character counters
+            addCharacterCounters();
+            
+            // Start autosave on first input
+            let autosaveStarted = false;
+            document.querySelectorAll('textarea, input').forEach(element => {
+                element.addEventListener('input', () => {
+                    if (!autosaveStarted) {
+                        startAutosave();
+                        autosaveStarted = true;
+                        showNotification('Autosave enabled - your work is being saved automatically', 'info');
+                    }
+                });
+            });
+            
+            // Warn before leaving with unsaved work
+            window.addEventListener('beforeunload', (e) => {
+                const hasContent = document.getElementById('q1').value.length > 0 ||
+                                 document.getElementById('q2').value.length > 0 ||
+                                 document.getElementById('q3_calculation').value.length > 0;
+                
+                if (hasContent && !document.getElementById('resultsModal').style.display) {
+                    e.preventDefault();
+                    e.returnValue = 'You have unsaved work. Are you sure you want to leave?';
+                    return e.returnValue;
+                }
+            });
+            
+            // Add keyboard shortcuts
+            document.addEventListener('keydown', (e) => {
+                // Ctrl/Cmd + S to manually save
+                if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+                    e.preventDefault();
+                    autosaveResponses();
+                    showNotification('Work saved!', 'success');
+                }
+            });
+        });
+        
+        // Add CSS animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+            
+            @keyframes slideOut {
+                from {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+                to {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+            }
+            
+            textarea:focus, input:focus {
+                outline: none !important;
+                border-color: #2c5aa0 !important;
+                box-shadow: 0 0 0 3px rgba(44, 90, 160, 0.1) !important;
+            }
+            
+            .char-counter {
+                transition: color 0.2s;
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

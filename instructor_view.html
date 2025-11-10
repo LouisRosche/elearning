@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instructor Analytics - NGSS Assessment</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f7fa;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            background: white;
+            padding: 25px 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+        }
+        
+        .header h1 {
+            color: #2c5aa0;
+            margin-bottom: 5px;
+        }
+        
+        .header p {
+            color: #6c757d;
+        }
+        
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .metric-card {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .metric-card h3 {
+            color: #6c757d;
+            font-size: 0.9em;
+            font-weight: 600;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .metric-value {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #2c5aa0;
+            margin-bottom: 5px;
+        }
+        
+        .metric-label {
+            color: #6c757d;
+            font-size: 0.95em;
+        }
+        
+        .section {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+        }
+        
+        .section h2 {
+            color: #2c5aa0;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e9ecef;
+        }
+        
+        .dimension-analysis {
+            margin: 20px 0;
+        }
+        
+        .dimension-item {
+            margin: 20px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            border-left: 4px solid #2c5aa0;
+        }
+        
+        .dimension-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .dimension-title {
+            font-weight: 600;
+            font-size: 1.1em;
+            color: #333;
+        }
+        
+        .dimension-score {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #2c5aa0;
+        }
+        
+        .progress-container {
+            margin: 10px 0;
+        }
+        
+        .progress-bar {
+            height: 30px;
+            background: #e9ecef;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #28a745, #20c997);
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .gap-analysis {
+            margin-top: 15px;
+            padding: 15px;
+            background: #fff3cd;
+            border-radius: 4px;
+            border-left: 3px solid #ffc107;
+        }
+        
+        .gap-analysis h4 {
+            color: #856404;
+            font-size: 0.95em;
+            margin-bottom: 8px;
+        }
+        
+        .gap-list {
+            margin-left: 20px;
+            color: #856404;
+        }
+        
+        .gap-list li {
+            margin: 5px 0;
+        }
+        
+        .intervention-box {
+            background: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+            padding: 20px;
+            border-radius: 6px;
+            margin-top: 20px;
+        }
+        
+        .intervention-box h3 {
+            color: #0c5460;
+            margin-bottom: 15px;
+        }
+        
+        .intervention-list {
+            list-style-type: none;
+        }
+        
+        .intervention-list li {
+            padding: 12px;
+            margin: 8px 0;
+            background: white;
+            border-radius: 4px;
+            border-left: 3px solid #17a2b8;
+            color: #0c5460;
+        }
+        
+        .intervention-list li::before {
+            content: "→ ";
+            font-weight: bold;
+            color: #17a2b8;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #6c757d;
+        }
+        
+        .btn {
+            background: #2c5aa0;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background 0.2s;
+        }
+        
+        .btn:hover {
+            background: #234679;
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+        }
+        
+        .btn-secondary:hover {
+            background: #545b62;
+        }
+        
+        @media (max-width: 768px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 Instructor Analytics Dashboard</h1>
+            <p><strong>Instructor:</strong> {{ user_name }} | <strong>Course:</strong> {{ context_title }}</p>
+            <p style="margin-top: 10px; font-size: 0.95em;">Assessment: Energy Transfer in Collisions (MS-PS3-5)</p>
+        </div>
+        
+        <div id="loading" class="loading">
+            <p>Loading analytics data...</p>
+        </div>
+        
+        <div id="dashboard" style="display: none;">
+            <div class="dashboard-grid">
+                <div class="metric-card">
+                    <h3>Total Submissions</h3>
+                    <div class="metric-value" id="totalSubmissions">--</div>
+                    <div class="metric-label">of <span id="totalStudents">--</span> students</div>
+                </div>
+                
+                <div class="metric-card">
+                    <h3>Completion Rate</h3>
+                    <div class="metric-value" id="completionRate">--%</div>
+                    <div class="metric-label">students completed</div>
+                </div>
+                
+                <div class="metric-card">
+                    <h3>Class Average</h3>
+                    <div class="metric-value" id="classAverage">--%</div>
+                    <div class="metric-label"><span id="avgScore">--</span> / <span id="maxScore">--</span> points</div>
+                </div>
+                
+                <div class="metric-card">
+                    <h3>Avg Time on Task</h3>
+                    <div class="metric-value" id="avgTime">--</div>
+                    <div class="metric-label">minutes spent</div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>Three-Dimensional Performance Analysis</h2>
+                <p style="color: #6c757d; margin-bottom: 20px;">
+                    Performance breakdown across NGSS dimensions with identified learning gaps
+                </p>
+                
+                <div class="dimension-analysis" id="dimensionAnalysis">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>Recommended Instructional Interventions</h2>
+                <p style="color: #6c757d; margin-bottom: 15px;">
+                    Evidence-based next steps for differentiated instruction
+                </p>
+                
+                <div class="intervention-box">
+                    <h3>🎯 Targeted Interventions</h3>
+                    <ul class="intervention-list" id="interventionList">
+                        <!-- Will be populated by JavaScript -->
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>Export & Actions</h2>
+                <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                    <button class="btn" onclick="exportData('csv')">
+                        Export Data (CSV)
+                    </button>
+                    <button class="btn btn-secondary" onclick="viewIndividualResults()">
+                        View Individual Results
+                    </button>
+                    <button class="btn btn-secondary" onclick="createInterventionGroups()">
+                        Create Intervention Groups
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Load analytics data
+        async function loadAnalytics() {
+            try {
+                // In production, get actual context_id from launch data
+                const contextId = '{{ launch_id }}';
+                
+                const response = await fetch(`/api/analytics/${contextId}`);
+                const data = await response.json();
+                
+                populateDashboard(data);
+                
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('dashboard').style.display = 'block';
+            } catch (error) {
+                console.error('Error loading analytics:', error);
+                document.getElementById('loading').innerHTML = 
+                    '<p style="color: #dc3545;">Failed to load analytics. Please refresh the page.</p>';
+            }
+        }
+        
+        function populateDashboard(data) {
+            // Update metrics
+            document.getElementById('totalSubmissions').textContent = data.total_submissions;
+            document.getElementById('totalStudents').textContent = 
+                Math.ceil(data.total_submissions / data.completion_rate);
+            document.getElementById('completionRate').textContent = 
+                Math.round(data.completion_rate * 100) + '%';
+            document.getElementById('classAverage').textContent = 
+                data.class_average.percentage.toFixed(1) + '%';
+            document.getElementById('avgScore').textContent = 
+                data.class_average.overall.toFixed(1);
+            document.getElementById('maxScore').textContent = data.class_average.max;
+            document.getElementById('avgTime').textContent = 
+                data.time_on_task.average_minutes.toFixed(1);
+            
+            // Populate dimensional analysis
+            const dimAnalysis = document.getElementById('dimensionAnalysis');
+            dimAnalysis.innerHTML = '';
+            
+            const dimensions = {
+                'sep': {
+                    title: 'Science & Engineering Practices',
+                    color: '#2c5aa0',
+                    data: data.dimensional_performance.sep
+                },
+                'dci': {
+                    title: 'Disciplinary Core Ideas',
+                    color: '#28a745',
+                    data: data.dimensional_performance.dci
+                },
+                'ccc': {
+                    title: 'Crosscutting Concepts',
+                    color: '#ffc107',
+                    data: data.dimensional_performance.ccc
+                }
+            };
+            
+            for (const [key, dim] of Object.entries(dimensions)) {
+                const percentage = Math.round((dim.data.average / dim.data.max) * 100);
+                
+                const dimHtml = `
+                    <div class="dimension-item">
+                        <div class="dimension-header">
+                            <div class="dimension-title">${dim.title}</div>
+                            <div class="dimension-score">
+                                ${dim.data.average.toFixed(1)} / ${dim.data.max}
+                            </div>
+                        </div>
+                        <div class="progress-container">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: ${percentage}%; background: ${dim.color};">
+                                    ${percentage}%
+                                </div>
+                            </div>
+                        </div>
+                        <div class="gap-analysis">
+                            <h4>⚠️ ${dim.data.struggling_students} students below proficient</h4>
+                            <p style="margin: 8px 0; font-weight: 600;">Common Learning Gaps:</p>
+                            <ul class="gap-list">
+                                ${dim.data.common_gaps.map(gap => `<li>${gap}</li>`).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                `;
+                dimAnalysis.innerHTML += dimHtml;
+            }
+            
+            // Populate interventions
+            const interventionList = document.getElementById('interventionList');
+            interventionList.innerHTML = '';
+            data.recommended_interventions.forEach(intervention => {
+                const li = document.createElement('li');
+                li.textContent = intervention;
+                interventionList.appendChild(li);
+            });
+        }
+        
+        function exportData(format) {
+            alert(`Exporting data as ${format.toUpperCase()}...\n\nIn production, this would download a file with:\n- Individual student scores\n- Dimensional breakdowns\n- Time on task\n- Response data for analysis`);
+        }
+        
+        function viewIndividualResults() {
+            alert('Individual Results View\n\nIn production, this would show:\n- Student-by-student performance\n- Individual response analysis\n- Comparison to class average\n- Personalized recommendations');
+        }
+        
+        function createInterventionGroups() {
+            alert('Intervention Groups\n\nIn production, this would:\n- Automatically group students by learning needs\n- Suggest differentiated activities\n- Create small group rosters\n- Generate targeted practice sets');
+        }
+        
+        // Load data on page load
+        window.addEventListener('DOMContentLoaded', loadAnalytics);
+    </script>
+</body>
+</html>
